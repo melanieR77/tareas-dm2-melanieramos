@@ -1,0 +1,22 @@
+<ion-content class="ion-padding ion-text-center">
+  <p class="subtitle">An email was sent to<br />{{ maskedEmail }}</p>
+
+  <form [formGroup]="verificationForm" (ngSubmit)="onVerify()">
+    <label>Enter six-digit code</label>
+    <ion-input
+      formControlName="verificationCode"
+      type="tel"
+      inputmode="numeric"
+      maxlength="6"
+      placeholder="XXXXXX"
+      [ngClass]="{ 'input-error': hasVerificationCodeError }"
+    ></ion-input>
+    <small class="error-text" *ngIf="verificationCodeError">
+      {{ verificationCodeError }}
+    </small>
+
+    <ion-button expand="block" type="submit" [disabled]="verificationForm.invalid">
+      Verify
+    </ion-button>
+  </form>
+</ion-content>

@@ -1,0 +1,53 @@
+<ion-content class="ion-padding">
+  <h1 class="title">Create Account</h1>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <label>Name</label>
+    <ion-input
+      formControlName="fullName"
+      type="text"
+      placeholder="e.g. John Doe"
+      [ngClass]="{ 'input-error': hasFullNameError }"
+    ></ion-input>
+    <small class="error-text" *ngIf="fullNameError">{{ fullNameError }}</small>
+
+    <label>Email</label>
+    <ion-input
+      formControlName="email"
+      type="email"
+      placeholder="e.g. email@example.com"
+      [ngClass]="{ 'input-error': hasEmailError }"
+    ></ion-input>
+    <small class="error-text" *ngIf="emailError">{{ emailError }}</small>
+
+    <label>Password</label>
+    <ion-input
+      formControlName="password"
+      [type]="isPasswordVisible ? 'text' : 'password'"
+      placeholder="Enter your password"
+      [ngClass]="{ 'input-error': hasPasswordError }"
+    >
+      <ion-button fill="clear" slot="end" type="button" (click)="togglePasswordVisibility()">
+        <ion-icon slot="icon-only" [name]="isPasswordVisible ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+      </ion-button>
+    </ion-input>
+    <small class="error-text" *ngIf="passwordError">{{ passwordError }}</small>
+
+    <label>Phone number</label>
+    <ion-input
+      formControlName="phoneNumber"
+      type="tel"
+      inputmode="numeric"
+      placeholder="Enter your phone"
+      [ngClass]="{ 'input-error': hasPhoneNumberError }"
+    ></ion-input>
+    <small class="error-text" *ngIf="phoneNumberError">{{ phoneNumberError }}</small>
+
+    <ion-checkbox class="terms" formControlName="acceptedTerms" labelPlacement="end">
+      I accept terms and conditions and privacy policy
+    </ion-checkbox>
+
+        <ion-button class="submit-button" expand="block" type="submit" [disabled]="registerForm.invalid">
+      Create a new account
+    </ion-button>
+  </form>
