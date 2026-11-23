@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "865398396588",
+    "project_id": "historia-de-usuario-c9386",
+    "storage_bucket": "historia-de-usuario-c9386.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:865398396588:android:67716a549976c98ede7109",
+        "android_client_info": {
+          "package_name": "com.dmovil2.walletapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEJXVyWahTZGXZjGtb7GJgwAusxMWsOOE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
