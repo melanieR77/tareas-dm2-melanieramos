@@ -1,0 +1,35 @@
+<ion-content [fullscreen]="true">
+  <div class="hero">
+    <ion-button fill="clear" color="light" (click)="router.navigate(['/register'])">
+      <ion-icon slot="start" name="arrow-back-outline"></ion-icon>Regresar
+    </ion-button>
+  </div>
+
+  <div class="body">
+    <p class="kicker">Verificación de correo electrónico</p>
+    <h1>Ingrese su código OTP</h1>
+    <p class="help">
+      Introduzca el código de 6 dígitos que le enviamos a <strong>{{ email }}</strong>.
+      <a (click)="router.navigate(['/register'])">¿Está correcta tu dirección?</a>
+    </p>
+
+    <div class="otp" (paste)="onPaste($event)">
+      @for (d of digits; track $index) {
+        <input #box inputmode="numeric" maxlength="6" autocomplete="one-time-code"
+               [value]="d" (input)="onInput($index, $event)" (keydown.backspace)="onBackspace($index)" />
+      }
+    </div>
+
+    <div class="actions">
+      @if (seconds > 0) {
+        <span>Reenviar código en <strong>{{ seconds }} segundos</strong></span>
+      } @else {
+        <a class="resend" (click)="resend()">Reenviar código</a>
+      }
+      <ion-button shape="round" class="next" [disabled]="!complete || loading" (click)="verify()">
+        @if (loading) { <ion-spinner name="crescent"></ion-spinner> }
+        @else { <ion-icon slot="icon-only" name="arrow-forward-outline"></ion-icon> }
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,22 @@
+$green: #62b045;
+
+.hero { height: 190px; background: $green; border-radius: 0 0 50% 50% / 0 0 40px 40px; padding-top: 40px; }
+.body { padding: 24px; }
+.kicker { color: #4a5568; margin: 0; }
+h1 { font-size: 30px; font-weight: 800; margin: 4px 0 12px; }
+.help { color: #4a5568; line-height: 1.5; a { color: $green; font-weight: 700; } }
+
+.otp {
+  display: flex; justify-content: center; gap: 12px; margin: 32px 0;
+  input {
+    width: 44px; height: 54px; text-align: center; font-size: 22px; border: none; border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+    &:focus { outline: 2px solid $green; }
+  }
+}
+
+.actions {
+  display: flex; align-items: center; justify-content: space-between;
+  strong, .resend { color: $green; font-weight: 700; }
+  .next { --background: #{$green}; width: 52px; height: 52px; }
+}

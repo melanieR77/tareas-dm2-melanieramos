@@ -1,0 +1,57 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/" text="Back"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="brand">Tap’nPay</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h1>Create Account</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <label>Name</label>
+    <ion-input fill="outline" formControlName="name" placeholder="e.g. John Doe"></ion-input>
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <small class="error">Ingresa tu nombre (mínimo 3 caracteres).</small>
+    }
+
+    <label>Email</label>
+    <ion-input fill="outline" type="email" formControlName="email" placeholder="e.g. email@example.com"></ion-input>
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <small class="error">Ingresa un correo válido.</small>
+    }
+
+    <label>Password</label>
+    <ion-input fill="outline" formControlName="password" placeholder="Enter your password"
+               [type]="showPassword ? 'text' : 'password'">
+      <ion-button fill="clear" slot="end" (click)="showPassword = !showPassword">
+        <ion-icon slot="icon-only" [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+      </ion-button>
+    </ion-input>
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <small class="error">Mínimo 6 caracteres.</small>
+    }
+
+    <label>Phone number</label>
+    <ion-input fill="outline" type="tel" formControlName="phoneNumber" placeholder="Enter your phone"></ion-input>
+    @if (form.controls.phoneNumber.touched && form.controls.phoneNumber.invalid) {
+      <small class="error">Ingresa un teléfono válido (8 a 15 dígitos).</small>
+    }
+
+    <ion-checkbox formControlName="accepted" labelPlacement="end" class="terms">
+      I accept <a>terms and conditions</a> and <a>privacy policy</a>
+    </ion-checkbox>
+
+    <ion-button expand="block" type="submit" class="submit" [disabled]="loading">
+      @if (loading) { <ion-spinner name="crescent"></ion-spinner> } @else { Create a new account }
+    </ion-button>
+  </form>
+
+  <div class="divider"><span>or continue using</span></div>
+  <div class="social">
+    <ion-button fill="outline"><ion-icon slot="icon-only" name="logo-google"></ion-icon></ion-button>
+    <ion-button fill="outline"><ion-icon slot="icon-only" name="logo-apple"></ion-icon></ion-button>
+  </div>
+</ion-content>
