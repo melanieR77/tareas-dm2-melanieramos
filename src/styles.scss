@@ -1,0 +1,148 @@
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
+
+:root {
+  --cw-navy: #0e2347;
+  --cw-navy-deep: #081530;
+  --cw-amber: #f5b82e;
+  --cw-amber-dark: #d9971a;
+  --cw-paper: #f6f7fb;
+  --cw-ink: #1b2236;
+
+  --ion-color-primary: #0e2347;
+  --ion-color-primary-rgb: 14, 35, 71;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0c1f3e;
+  --ion-color-primary-tint: #263a59;
+
+  --ion-color-secondary: #f5b82e;
+  --ion-color-secondary-rgb: 245, 184, 46;
+  --ion-color-secondary-contrast: #0e2347;
+  --ion-color-secondary-contrast-rgb: 14, 35, 71;
+  --ion-color-secondary-shade: #d8a128;
+  --ion-color-secondary-tint: #f6bf43;
+
+  --ion-background-color: var(--cw-paper);
+  --ion-text-color: var(--cw-ink);
+  --ion-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+html,
+body {
+  background: var(--cw-navy);
+}
+
+/* ---------- Pantallas de autenticación ---------- */
+ion-content.auth {
+  --background: var(--cw-navy);
+}
+
+.auth-hero {
+  padding: calc(var(--ion-safe-area-top, 0px) + 40px) 28px 36px;
+  color: #fff;
+  text-align: left;
+}
+.auth-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: block;
+  margin-bottom: 20px;
+}
+.auth-hero h1 {
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.auth-hero p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1rem;
+}
+
+.auth-sheet {
+  background: var(--cw-paper);
+  border-radius: 28px 28px 0 0;
+  padding: 28px 24px calc(var(--ion-safe-area-bottom, 0px) + 32px);
+  min-height: calc(100vh - 230px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 1.35rem;
+    font-weight: 650;
+    color: var(--cw-navy);
+  }
+
+  ion-input {
+    --highlight-color-focused: var(--cw-navy);
+    --border-radius: 12px;
+    --padding-start: 14px;
+    margin-top: 12px;
+    background: #fff;
+    border-radius: 12px;
+  }
+  ion-input.ion-invalid.ion-touched {
+    --border-color: var(--ion-color-danger);
+  }
+}
+
+.field-error {
+  margin: 6px 4px 0;
+  font-size: 0.85rem;
+  color: var(--ion-color-danger);
+}
+
+.auth-submit {
+  margin-top: 24px;
+  --border-radius: 12px;
+  --background: var(--cw-navy);
+  --background-activated: var(--cw-navy-deep);
+  --color: #fff;
+  height: 50px;
+  font-weight: 600;
+}
+.auth-submit[fill='outline'] {
+  --background: transparent;
+  --color: var(--cw-navy);
+  --border-color: var(--cw-navy);
+}
+
+.auth-switch {
+  margin: 20px 0 0;
+  text-align: center;
+  color: #4a5368;
+
+  a {
+    color: var(--cw-navy);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: var(--cw-amber);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+  }
+}
+
+.home-label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4a5368;
+}
+.home-uid {
+  margin: 4px 0 8px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  word-break: break-all;
+}

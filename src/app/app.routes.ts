@@ -1,19 +1,22 @@
 import { Routes } from '@angular/router';
+import { authGuard, publicGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'register', pathMatch: 'full' },
+  { path: '', pathMatch: 'full', redirectTo: 'home' },
   {
-    path: 'register',
-    loadComponent: () =>
-      import('./presentation/pages/register/register.page').then((m) => m.RegisterPage),
+    path: 'login',
+    canActivate: [publicGuard],
+    loadComponent: () => import('./pages/login/login.page').then((m) => m.LoginPage),
   },
   {
-    path: 'verify-email',
-    loadComponent: () =>
-      import('./presentation/pages/verify-email/verify-email.page').then((m) => m.VerifyEmailPage),
+    path: 'register',
+    canActivate: [publicGuard],
+    loadComponent: () => import('./pages/register/register.page').then((m) => m.RegisterPage),
   },
   {
     path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/home/home.page').then((m) => m.HomePage),
   },
+  { path: '**', redirectTo: 'home' },
 ];

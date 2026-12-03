@@ -1,0 +1,77 @@
+<ion-content [fullscreen]="true" class="auth">
+  <header class="auth-hero">
+    <img src="assets/logo.svg" alt="" class="auth-logo" />
+    <h1>CEUTEC Wallet</h1>
+    <p>Crea tu cuenta en un minuto.</p>
+  </header>
+
+  <form class="auth-sheet" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <h2>Regístrate</h2>
+
+    <ion-input
+      type="email"
+      inputmode="email"
+      autocomplete="email"
+      label="Correo electrónico"
+      labelPlacement="floating"
+      fill="outline"
+      formControlName="email"
+      [class.ion-invalid]="email.invalid && email.touched"
+      [class.ion-touched]="email.touched"
+    ></ion-input>
+    @if (email.touched && email.errors) {
+      <p class="field-error">
+        {{ email.errors['required'] ? 'Ingresa tu correo electrónico.' : 'Escribe un correo válido, por ejemplo nombre@correo.com.' }}
+      </p>
+    }
+
+    <ion-input
+      type="password"
+      autocomplete="new-password"
+      label="Contraseña"
+      labelPlacement="floating"
+      fill="outline"
+      formControlName="password"
+      [class.ion-invalid]="password.invalid && password.touched"
+      [class.ion-touched]="password.touched"
+    >
+      <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+    </ion-input>
+    @if (password.touched && password.errors) {
+      <p class="field-error">
+        {{ password.errors['required'] ? 'Crea una contraseña.' : 'La contraseña debe tener al menos 6 caracteres.' }}
+      </p>
+    }
+
+    <ion-input
+      type="password"
+      autocomplete="new-password"
+      label="Confirmar contraseña"
+      labelPlacement="floating"
+      fill="outline"
+      formControlName="confirm"
+      [class.ion-invalid]="(confirm.invalid || form.errors?.['mismatch']) && confirm.touched"
+      [class.ion-touched]="confirm.touched"
+    >
+      <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+    </ion-input>
+    @if (confirm.touched && (confirm.errors || form.errors?.['mismatch'])) {
+      <p class="field-error">
+        {{ confirm.errors?.['required'] ? 'Repite tu contraseña.' : 'Las contraseñas no coinciden.' }}
+      </p>
+    }
+
+    <ion-button expand="block" type="submit" [disabled]="loading" class="auth-submit">
+      @if (loading) {
+        <ion-spinner name="crescent"></ion-spinner>
+      } @else {
+        Crear cuenta
+      }
+    </ion-button>
+
+    <p class="auth-switch">
+      ¿Ya tienes cuenta?
+      <a routerLink="/login">Inicia sesión</a>
+    </p>
+  </form>
+</ion-content>

@@ -1,0 +1,16 @@
+<ion-content [fullscreen]="true" class="auth">
+  <header class="auth-hero">
+    <img src="assets/logo.svg" alt="" class="auth-logo" />
+    <h1>Bienvenido</h1>
+    <p>Tu sesión está activa.</p>
+  </header>
+
+  <section class="auth-sheet">
+    <h2>Tu cuenta</h2>
+    <p class="home-label">Identificador de usuario</p>
+    <p class="home-uid">{{ uid || 'No disponible' }}</p>
+    <ion-button expand="block" fill="outline" (click)="logout()" class="auth-submit">
+      Cerrar sesión
+    </ion-button>
+  </section>
+</ion-content>
