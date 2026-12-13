@@ -1,0 +1,16 @@
+.subtitle { margin-top: 48px; font-weight: 500; }
+
+label { display: block; margin-top: 24px; font-size: 13px; color: #888; }
+
+ion-input {
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 28px;
+  letter-spacing: 6px;
+  --highlight-color-focused: transparent;
+}
+
+.input-error { border: 2px solid red; }
+.error-text { color: red; font-size: 12px; }
+ion-button { margin-top: 24px; --background: #5b32bf; }
