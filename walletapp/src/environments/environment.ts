@@ -1,6 +1,11 @@
 export const environment = {
   production: false,
   apiUrl: 'https://ceutec-wallet-api.azurewebsites.net/api',
+  cloudinary: {
+    cloudName: 'dpjnpwnex',
+    uploadPreset: 'd-movil-2',
+    folder: 'users_profile'
+  },
   FIREBASE_CONFIG: {
     apiKey: 'AIzaSyDAOZDe21rg4fho24WIgiG6djvdpegQy-E',
     authDomain: 'dm2-q4-2026.firebaseapp.com',
