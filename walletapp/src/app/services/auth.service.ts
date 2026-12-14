@@ -1,34 +1,55 @@
 import { Injectable } from '@angular/core';
-import { initializeApp } from 'firebase/app';
-import { getAuth, signInWithEmailAndPassword, signOut, Auth } from 'firebase/auth';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { LoginRequest, LoginResponse } from '../models/auth.model';
+
+const STORAGE_KEY = 'wallet_session';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private auth: Auth;
+  private session: LoginResponse | null = null;
 
-  constructor() {
-    const app = initializeApp(environment.FIREBASE_CONFIG);
-    this.auth = getAuth(app);
+  constructor(private http: HttpClient) {
+    this.session = this.read();
   }
 
-  async login(email: string, password: string): Promise<void> {
-    await signInWithEmailAndPassword(this.auth, email, password);
+  /** POST /api/Auth/login  -> guarda idToken, refreshToken y expiresAtUtc */
+  async login(email: string, password: string): Promise<LoginResponse> {
+    const body: LoginRequest = { email, password };
+    const res = await firstValueFrom(this.http.post<LoginResponse>(`${environment.apiUrl}/Auth/login`, body));
+    this.session = res;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(res)); } catch { /* sin storage */ }
+    return res;
   }
 
+  /** Borra la sesión local (el POST /Auth/logout lo hace AuthApiService) */
   async logout(): Promise<void> {
-    await signOut(this.auth);
+    this.session = null;
+    try { localStorage.removeItem(STORAGE_KEY); } catch { /* sin storage */ }
   }
 
-  /** Espera a que Firebase restaure la sesión y dice si hay usuario */
   async isLoggedIn(): Promise<boolean> {
-    await this.auth.authStateReady();
-    return !!this.auth.currentUser;
+    return !!(await this.getToken());
   }
 
-  /** Devuelve el ID token vigente (Firebase lo renueva solo si expiró) */
+  /** Devuelve el idToken vigente, o null si no hay sesión o ya venció */
   async getToken(): Promise<string | null> {
-    await this.auth.authStateReady();
-    return this.auth.currentUser ? this.auth.currentUser.getIdToken() : null;
+    if (!this.session) return null;
+    const expires = new Date(this.session.expiresAtUtc).getTime();
+    if (!isNaN(expires) && expires - 30_000 < Date.now()) {
+      await this.logout();
+      return null;
+    }
+    return this.session.idToken;
+  }
+
+  private read(): LoginResponse | null {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? (JSON.parse(raw) as LoginResponse) : null;
+    } catch {
+      return null;
+    }
   }
 }
