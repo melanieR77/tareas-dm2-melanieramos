@@ -10,13 +10,13 @@ import { home, locationSharp, walletOutline } from 'ionicons/icons';
   template: `
     <ion-tabs>
       <ion-tab-bar slot="bottom">
-        <ion-tab-button tab="home" href="/tabs/home">
-          <ion-icon name="home"></ion-icon>
-          <ion-label>Home</ion-label>
-        </ion-tab-button>
         <ion-tab-button tab="branches" href="/tabs/branches">
           <ion-icon name="location-sharp"></ion-icon>
           <ion-label>Sucursales</ion-label>
+        </ion-tab-button>
+        <ion-tab-button tab="home" href="/tabs/home">
+          <ion-icon name="home"></ion-icon>
+          <ion-label>Home</ion-label>
         </ion-tab-button>
         <ion-tab-button tab="profile" href="/tabs/profile">
           <ion-icon name="wallet-outline"></ion-icon>

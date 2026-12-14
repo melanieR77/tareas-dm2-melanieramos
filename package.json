@@ -1,5 +1,5 @@
 {
-  "name": "walletapp-tarea7",
+  "name": "walletapp-tarea10",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -13,12 +13,14 @@
     "@angular/compiler": "^19.2.0",
     "@angular/core": "^19.2.0",
     "@angular/forms": "^19.2.0",
+    "@angular/google-maps": "^19.2.0",
     "@angular/platform-browser": "^19.2.0",
     "@angular/platform-browser-dynamic": "^19.2.0",
     "@angular/router": "^19.2.0",
     "@capacitor/android": "^7.0.0",
     "@capacitor/app": "^7.0.0",
     "@capacitor/core": "^7.0.0",
+    "@capacitor/geolocation": "^7.0.0",
     "@ionic/angular": "^8.5.0",
     "ionicons": "^7.4.0",
     "rxjs": "~7.8.0",
@@ -30,6 +32,7 @@
     "@angular/cli": "^19.2.0",
     "@angular/compiler-cli": "^19.2.0",
     "@capacitor/cli": "^7.0.0",
+    "@types/google.maps": "^3.58.1",
     "typescript": "~5.7.0"
   }
 }

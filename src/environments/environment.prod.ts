@@ -1,6 +1,8 @@
 export const environment = {
   production: true,
   apiUrl: 'https://ceutec-wallet-api.azurewebsites.net/api',
+  // API Key de Google Maps (JavaScript API). Si no carga el mapa, reemplázala por tu propia key.
+  googleMapsApiKey: 'AIzaSyDAOZDe21rg4fho24WIgiG6djvdpegQy-E',
   FIREBASE_CONFIG: {
     apiKey: 'AIzaSyDAOZDe21rg4fho24WIgiG6djvdpegQy-E',
     authDomain: 'dm2-q4-2026.firebaseapp.com',

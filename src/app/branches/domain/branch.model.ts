@@ -1,7 +1,14 @@
+/** Sucursal tal como la devuelve GET /api/branches */
 export interface Branch {
-  id: number;
+  id: string;
   name: string;
   city: string;
-  address: string;
-  schedule: string;
+  lat: number;
+  lng: number;
+}
+
+export interface GeoPoint {
+  lat: number;
+  lng: number;
+  accuracy: number;
 }

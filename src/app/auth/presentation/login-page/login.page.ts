@@ -47,7 +47,7 @@ export class LoginPage {
     this.error = '';
     try {
       await this.auth.login(this.email.trim(), this.password);
-      await this.router.navigateByUrl('/tabs/home', { replaceUrl: true });
+      await this.router.navigateByUrl('/tabs/branches', { replaceUrl: true });
     } catch (e: any) {
       this.error = 'No se pudo iniciar sesión: ' + (e?.error?.detail ?? e?.error?.title ?? e?.message ?? 'error');
     } finally {
